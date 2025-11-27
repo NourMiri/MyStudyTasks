@@ -1,0 +1,88 @@
+// Commit 6: page de détails d'une tâche
+
+import 'package:flutter/material.dart';
+import '../models/task.dart';
+
+class TaskDetailsPage extends StatelessWidget {
+  final Task task;
+
+  const TaskDetailsPage({super.key, required this.task});
+
+  /// Fonction pour changer le statut et retourner à la page précédente
+  void _toggleAndReturn(BuildContext context) {
+    final updatedTask = task.copyWith(terminee: !task.terminee);
+    Navigator.pop(context, updatedTask); // retourne la nouvelle tâche
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Détails de la tâche'),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Titre de la tâche
+            Text(
+              task.titre,
+              style: const TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 12),
+
+            // Statut
+            Text(
+              'Statut : ${task.terminee ? 'Terminée' : 'En cours'}',
+              style: TextStyle(
+                fontSize: 16,
+                color: task.terminee ? Colors.green : Colors.orange,
+              ),
+            ),
+
+            const SizedBox(height: 16),
+
+            // Description
+            const Text(
+              'Description :',
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+
+            const SizedBox(height: 8),
+
+            Text(
+              task.description.isEmpty
+                  ? 'Aucune description.'
+                  : task.description,
+              style: const TextStyle(fontSize: 14),
+            ),
+
+            const Spacer(),
+
+            // Bouton pour changer le statut
+            SizedBox(
+              width: double.infinity,
+              child: ElevatedButton.icon(
+                onPressed: () => _toggleAndReturn(context),
+                icon: const Icon(Icons.check),
+                label: Text(
+                  task.terminee
+                      ? 'Marquer comme non terminée'
+                      : 'Marquer comme terminée',
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
