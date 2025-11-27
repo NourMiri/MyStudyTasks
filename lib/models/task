@@ -1,0 +1,27 @@
+class Task {
+  final String id;
+  final String titre;
+  final String description;
+  final bool terminee;
+
+  Task({
+    required this.id,
+    required this.titre,
+    required this.description,
+    this.terminee = false,
+  });
+
+  Task copyWith({
+    String? id,
+    String? titre,
+    String? description,
+    bool? terminee,
+  }) {
+    return Task(
+      id: id ?? this.id,
+      titre: titre ?? this.titre,
+      description: description ?? this.description,
+      terminee: terminee ?? this.terminee,
+    );
+  }
+}
