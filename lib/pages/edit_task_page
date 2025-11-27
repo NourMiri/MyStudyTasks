@@ -1,0 +1,68 @@
+// Commit 5: page d'ajout / modification de tâche
+
+import 'package:flutter/material.dart';
+import '../models/task.dart';
+
+class EditTaskPage extends StatefulWidget {
+  final Task? task;
+
+  const EditTaskPage({super.key, this.task});
+
+  @override
+  State<EditTaskPage> createState() => _EditTaskPageState();
+}
+
+class _EditTaskPageState extends State<EditTaskPage> {
+  final _formKey = GlobalKey<FormState>();
+  late TextEditingController _titreController;
+  late TextEditingController _descriptionController;
+  bool _terminee = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Pré-remplir quand on modifie une tâche
+    _titreController = TextEditingController(
+      text: widget.task?.titre ?? '',
+    );
+
+    _descriptionController = TextEditingController(
+      text: widget.task?.description ?? '',
+    );
+
+    _terminee = widget.task?.terminee ?? false;
+  }
+
+  @override
+  void dispose() {
+    _titreController.dispose();
+    _descriptionController.dispose();
+    super.dispose();
+  }
+
+  /// Sauvegarder une nouvelle tâche ou une tâche modifiée
+  void _saveTask() {
+    if (_formKey.currentState!.validate()) {
+      final isEditing = widget.task != null;
+
+      final task = Task(
+        id: isEditing
+            ? widget.task!.id
+            : DateTime.now().millisecondsSinceEpoch.toString(),
+        titre: _titreController.text.trim(),
+        description: _descriptionController.text.trim(),
+        terminee: _terminee,
+      );
+
+      Navigator.pop(context, task); // Retourne la tâche à la page précédente
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isEditing = widget.task != null;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(isEditing ? 'Modifier la tâche' : 'Nouvelle tâche'),
